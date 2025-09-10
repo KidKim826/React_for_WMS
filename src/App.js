@@ -41,7 +41,7 @@ function App() {
                       price={a.price}
                       id={a.id}
                       key={i}
-                      onClick={() => console.log(a)} // a 찍기
+                      navigate={navigate}
                     />
                   ))}
                 </div>
@@ -49,10 +49,9 @@ function App() {
             </>
           }
         />
-        <Route path="/" element={<div>메인페이지</div>} />
-        <Route path="*" element={<div>없는페이지요</div>} />
         <Route path="/detail/:id" element={<Detail shoes={shoes} />} />
         <Route path="/about" element={<About />} />
+        <Route path="*" element={<div>없는페이지요</div>} />
       </Routes>
     </div>
   );
@@ -60,8 +59,7 @@ function App() {
 
 function Product(props) {
   return (
-    
-    <div className="col-md-4" onClick={props.onClick}>
+    <div className="col-md-4" onClick={() => props.navigate(`/detail/${props.id}`)}>
       <img
         src={"https://codingapple1.github.io/shop/shoes" + props.id + ".jpg"}
         width="80%"
